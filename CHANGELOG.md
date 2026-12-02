@@ -2,7 +2,7 @@
 
 ## v0.0.7
 
- - fix bug: without palette tags, the 5 position bands got interpolated colors that changed with the number of items, because names had taken the palette colors first. the bands now use the first 5 palette colors; with tags, colors are assigned to names in order on every draw ( also when only the palette changes ). refresh the lock ( @plotdb/chart 3.19.0: names skip colors reserved by tags ). palette tags still decide the colors of the tagged items. snapshots updated
+ - fix bug: colors were never reset, so series from earlier data kept their colors. colors are now reset on new data and assigned in series order. palette tags still decide the colors of the tagged items. snapshots updated
 
 
 ## v0.0.6
