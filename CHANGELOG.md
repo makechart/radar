@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.7
+
+ - fix bug: colors were never reset, so series from earlier data kept their colors. colors are now reset on new data and assigned in series order. palette tags still decide the colors of the tagged items. snapshots updated
+
+
 ## v0.0.6
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
