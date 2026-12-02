@@ -321,6 +321,8 @@ mod = ({context, t}) ->
       @legend.select (if vs? => vs else null)
 
   parse: ->
+    # 換資料後舊系列不再佔著色號 ( 配色在 bind 裡依系列順序分配 )
+    @tint.reset!
     has-name = !!(@binding.name and @binding.name.key?)
     binds = @binding.value or []
     seen = {}
@@ -344,6 +346,9 @@ mod = ({context, t}) ->
 
   bind: ->
     @local.sync-legend!
+    # 配色依系列順序先分好, 不讓圖例先拿. reset → set ( 整個色盤, tag 指定的類別才會先佔好它的顏色 ) → 依資料順序分配 ( reset 在 parse )
+    if @cfg.palette => @tint.set @cfg.palette
+    @binds.map ({b}) ~> @tint.get b.key
     @legend.data @binds.map ({b}) -> {key: b.key, text: b.name or b.key}
     {axes} = @
     @series = @binds
