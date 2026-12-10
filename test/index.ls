@@ -176,3 +176,14 @@ mctest.suite do
         d = mk 5, 3, 9
         c.set-raw d.raw, d.binding
         ctx.capture \t0
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+mctest.suite do
+  size: [480, 400]
+  data: {six: mk(6, 3, 11)}
+  cases: <[default round filled lines minimal]>.map (id) ->
+    name: "style-#id", data: \six, steps: [style(id)]

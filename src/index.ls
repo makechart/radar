@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: 'radar', version: '0.0.1'
+    name: 'radar', version: '0.0.8'
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: []
@@ -198,6 +198,32 @@ mod = ({context, t}) ->
     binding:
       name: {key: \metric}
       value: keys.map -> {key: it}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 圓形格線, 系列用平滑曲線
+    * id: \round, name: {en: "Round", "zh-TW": "圓形格線"}
+      config:
+        grid: {shape: \circle, stripe: 0.05}
+        series: {curve: \curve}
+    # 濃一點的填色, 細外框, 不畫圓點: 面積本身就是重點
+    * id: \filled, name: {en: "Filled", "zh-TW": "實心填色"}
+      config:
+        series: {fill-opacity: 0.45, stroke-width: 1}
+        dot: {show: false}
+    # 只有外框沒有填色, 圓點加大, 多個系列疊在一起也看得清
+    * id: \lines, name: {en: "Outlines", "zh-TW": "線稿"}
+      config:
+        series: {fill-opacity: 0, stroke-width: 2.5}
+        dot: {size: 4}
+        grid: {stripe: 0}
+    # 極簡: 沒有放射軸線、刻度與底紋, 格線更淡
+    * id: \minimal, name: {en: "Minimal", "zh-TW": "極簡"}
+      config:
+        axis: {show: false}
+        tick: {show: false}
+        grid: {stripe: 0, opacity: 0.1}
+        dot: {show: false}
   config: do ->
     N = (s) -> t s
     # values: 選項. [value, 英文標籤], 標籤先翻譯 ( konfig 的 widget 拿不到圖表自己的 i18n )

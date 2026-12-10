@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.8
+
+ - add style presets ( `mod.styles` ): `default`, `round`, `filled`, `lines` ( outlines ), `minimal`
+ - snapshots `empty` / `update-to-empty` updated: the chart core now writes "No data to show" when there is no data
+
 ## v0.0.7
 
  - fix bug: colors were never reset, so series from earlier data kept their colors. colors are now reset on new data and assigned in series order. palette tags still decide the colors of the tagged items. snapshots updated
